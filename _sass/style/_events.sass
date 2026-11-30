@@ -5,17 +5,161 @@
     padding-left: 60px
     padding-right: 60px
 
+  .event-empty
+    display: block
+    width: 100%
+    font-size: 20px
+    color: $warm-grey
+    text-align: center
+    margin: 30px auto 20px
+
+  .events-banner
+    position: relative
+    overflow: hidden
+    box-shadow: 0 2px 4px 0 rgba($deep-grey, 0.5)
+
+    // 突破 section 的 max-width 與左右 padding，讓橫幅佔滿畫面
+    width: 100vw
+    left: 50%
+    margin: 30px 0 0 -50vw
+
+    .carousel-inner
+      position: relative
+      width: 100%
+
+    .banner-photo
+      position: relative
+      overflow: hidden
+      height: 220px
+      cursor: pointer
+      background: $warm-grey url("../images/default_cover.svg") no-repeat center center
+      background-size: 150px 150px
+
+      @media screen and (min-width: $screen-sm)
+        height: 300px
+
+      @media screen and (min-width: $screen-md)
+        height: 400px
+
+      img
+        position: absolute
+        +size(100%, 100%)
+        top: 0
+        left: 0
+        object-fit: cover
+        object-position: center
+
+      .banner-overlay
+        position: absolute
+        left: 0
+        right: 0
+        bottom: 0
+        padding: 15px 20px
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0))
+        color: #fff
+
+        .banner-date
+          font-size: 13px
+          letter-spacing: 1px
+          margin: 0 0 5px
+
+        .banner-title
+          font-size: 18px
+          font-weight: 500
+          margin: 0
+
+          @media screen and (min-width: $screen-sm)
+            font-size: 22px
+
+    // 指示點只有多場活動時才會出現，此時把橫幅文字往上推讓出空間
+    .carousel-indicators
+      bottom: 10px
+      margin-bottom: 0
+
+      li
+        +size(12px, 12px)
+        margin: 0 4px
+        background-color: #fff
+
+        &.active
+          background-color: $red
+
+      ~ .carousel-inner .banner-overlay
+        padding-bottom: 35px
+
+  .event-modal
+    .modal-dialog
+      margin: 100px 20px
+
+      @media screen and (min-width: $screen-sm)
+        width: 80%
+        max-width: 900px
+        margin: 100px auto
+
+      .modal-content
+        position: relative
+        border-radius: 0
+
+        .modal-close
+          $size: 30px
+          height: $size
+          width: $size
+          position: absolute
+          right: 0
+          margin: 20px
+          box-sizing: border-box
+          line-height: $size
+          z-index: 99
+          cursor: pointer
+          +transform(translateY(50%))
+
+          &:before, &:after
+            content: ''
+            position: absolute
+            top: 0
+            width: 30px
+            height: 2px
+            transform: rotate(-45deg)
+            background-color: $warm-grey
+            +transition(all, 0.2s)
+
+          &:after
+            transform: rotate(45deg)
+
+          &:hover
+            &:before, &:after
+              transform: rotate(0deg)
+
+        .modal-body
+          padding: 0
+
+          .content
+            padding: 20px
+
+            @media screen and (min-width: $screen-sm)
+              padding: 40px
+
+            .event-time, .event-location
+              font-size: 15px
+              color: $warm-grey
+              margin: 5px 0
+
+            .button-apply
+              display: inline-block
+              margin-top: 20px
+              padding: 10px 30px
+              border: solid 1px $red
+              border-radius: 4px
+              color: $red
+              +transition(all, 0.3s)
+
+              &:hover
+                background: $red
+                color: #fff
+
   .events-list
     @extend .flexbox
     justify-content: center
-
-    .event-empty
-      display: block
-      width: 100%
-      font-size: 20px
-      color: $warm-grey
-      text-align: center
-      margin: 30px auto 20px
 
     .event-card
       position: relative
@@ -34,13 +178,14 @@
       &.ended
         display: none
 
-    &.more--visible .event-card.ended
-      display: block
+        // 最近兩場預設就顯示，其餘才由「更多過往活動」展開
+        &.recent
+          display: block
 
       .event-photo
         position: relative
         overflow: hidden
-        height: 200px
+        height: 150px
         background: $warm-grey url("../images/default_cover.svg") no-repeat center center
         background-size: 150px 150px
 
@@ -125,3 +270,6 @@
           &:hover
             color: #fff
             background-color: $red
+
+    &.more--visible .event-card.ended
+      display: block

@@ -7,6 +7,7 @@ const TRANSITION_DURATION = 300
 
 export default class extends Controller {
   static targets = ["dialog"]
+  static values = { history: { type: Boolean, default: true } }
 
   connect() {
     this.forceClose()
@@ -19,32 +20,38 @@ export default class extends Controller {
     this.forceClose()
   }
 
-  open() {
+  open(event) {
     if (this.state !== IDLE) return
 
-    this.dialogTarget.style.display = "block"
+    const index = event?.params?.index ?? 0
+    this.activeDialog = this.dialogTargets[index]
+    if (!this.activeDialog) return
+
+    this.activeDialog.style.display = "block"
     document.body.classList.add("modal-open")
     this.addBackdrop()
-    requestAnimationFrame(() => this.dialogTarget.classList.add("in"))
+    requestAnimationFrame(() => this.activeDialog.classList.add("in"))
     this.state = OPEN
   }
 
   close() {
     if (this.state !== OPEN) return
     this.state = CLOSING
-    this.dialogTarget.classList.remove("in")
+
+    const dialog = this.activeDialog
+    dialog.classList.remove("in")
     this.removeBackdrop()
 
     setTimeout(() => {
-      this.dialogTarget.style.display = "none"
+      dialog.style.display = "none"
       document.body.classList.remove("modal-open")
       this.state = IDLE
-      history.back()
+      if (this.historyValue) history.back()
     }, TRANSITION_DURATION)
   }
 
   closeOnOverlay(event) {
-    if (event.target === this.dialogTarget) this.close()
+    if (event.target === this.activeDialog) this.close()
   }
 
   onPopstate = () => {
@@ -52,10 +59,13 @@ export default class extends Controller {
   }
 
   forceClose() {
-    this.dialogTarget.classList.remove("in")
-    this.dialogTarget.style.display = "none"
+    this.dialogTargets.forEach((dialog) => {
+      dialog.classList.remove("in")
+      dialog.style.display = "none"
+    })
     document.body.classList.remove("modal-open")
     this.removeBackdrop()
+    this.activeDialog = null
     this.state = IDLE
   }
 
