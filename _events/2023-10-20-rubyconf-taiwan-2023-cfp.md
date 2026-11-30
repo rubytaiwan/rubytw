@@ -1,6 +1,7 @@
 ---
 title: RubyConf Taiwan 2023 CFP
 date: 2023-10-20
+image: https://assets.kktix.io/upload_images/183522/kktix_banner_original.jpg
 location: "徵稿啦啦啦啦～"
 time: "00:00 - 23:59"
 ended: true
