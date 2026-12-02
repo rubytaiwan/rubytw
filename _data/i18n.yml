@@ -10,7 +10,7 @@ helper:
   apply_none: "無需報名"
   ended_events: "活動結束"
   more_events: "更多過往活動"
-  collapse_events: "收合"
+  collapse: "收合"
   empty_events: "目前沒有進行中的活動 ಥ_ಥ"
   subscription: "訂閱"
   placeholder: "請輸入 Email"

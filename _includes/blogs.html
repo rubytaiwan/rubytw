@@ -1,5 +1,8 @@
 <section id="blogs" data-controller="modal">
-  <div class="blog-card" data-controller="toggle">
+  <div class="blog-card" data-controller="toggle"
+       data-toggle-collapsed-text-value="{{ site.data.i18n.helper.view_more }}"
+       data-toggle-expanded-text-value="{{ site.data.i18n.helper.collapse }}"
+       data-toggle-scroll-on-collapse-value="true">
     <h3 class="section-title">{{ site.data.i18n.section.blog }}</h3>
 
     <div class="blog-list" data-toggle-target="wrapper">
@@ -14,8 +17,9 @@
       {% endfor %}
     </div>
 
-    {% if site.posts.size >= 5 %}
-    <button class="button-more blog-more" data-action="click->toggle#toggle">{{ site.data.i18n.helper.view_more }}</button>
+    {% if site.posts.size > 5 %}
+    <button class="button-more blog-more" data-toggle-target="button"
+            data-action="click->toggle#toggle">{{ site.data.i18n.helper.view_more }}</button>
     {% endif %}
   </div>
 
