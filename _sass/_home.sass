@@ -6,6 +6,8 @@ body
 .main
   background: $light-grey
   box-shadow: 0 0 8px 0 rgba($deep-grey, 0.5)
+  // 滿版橫幅用 100vw，桌機捲軸寬度會讓它超出，裁掉避免出現水平捲軸
+  overflow-x: hidden
 
 section
   max-width: 1020px

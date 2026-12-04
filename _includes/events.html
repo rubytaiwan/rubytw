@@ -1,69 +1,125 @@
-<section id="events" data-controller="toggle">
+<section id="events" data-controller="toggle modal" data-modal-history-value="false"
+         data-toggle-collapsed-text-value="{{ site.data.i18n.helper.more_events }}"
+         data-toggle-expanded-text-value="{{ site.data.i18n.helper.collapse_events }}"
+         data-toggle-scroll-on-collapse-value="true">
   <h3 class="section-title">{{ site.data.i18n.section.events }}</h3>
 
-  <div class="events-list" data-toggle-target="wrapper">
-    {% assign ended_events = site.events | where: "ended", true %}
-    {% assign active_events = site.events | where_exp: "event", "event.ended != true" %}
+  {% assign ended_events = site.events | where: "ended", true %}
+  {% assign active_events = site.events | where_exp: "event", "event.ended != true" %}
+  {% assign sorted_active = active_events | sort: "date" | reverse %}
+  {% assign sorted_ended = ended_events | sort: "date" | reverse %}
 
-    {% if site.events and site.events.size > 0 %}
-      {% if active_events.size == 0 %}
-      <span class="event-empty">{{ site.data.i18n.helper.empty_events }}</span>
-      {% endif %}
+  {% if sorted_active.size > 0 %}
+  <div class="events-banner carousel slide" data-controller="carousel"
+       data-action="touchstart->carousel#onTouchStart touchend->carousel#onTouchEnd">
+    {% if sorted_active.size > 1 %}
+    <ol class="carousel-indicators">
+      {% for event in sorted_active %}
+      <li data-carousel-target="indicator" data-action="click->carousel#goToIndicator"{% if forloop.first %} class="active"{% endif %}></li>
+      {% endfor %}
+    </ol>
+    {% endif %}
 
-      {% assign sorted_events = site.events | sort: "date" | reverse %}
-      {% for event in sorted_events %}
-      <div class="event-card{% if event.ended %} ended{% endif %}">
-        <div class="event-photo">
+    <div class="carousel-inner" role="listbox">
+      {% for event in sorted_active %}
+      <div class="item{% if forloop.first %} active{% endif %}" data-carousel-target="slide">
+        <div class="banner-photo" data-action="click->modal#open" data-modal-index-param="{{ forloop.index0 }}">
           {% if event.image %}
-          <img src="{{ event.image | relative_url }}" title="{{ event.title }}" alt="{{ event.title }}">
-          {% endif %}
-        </div>
-
-        <div class="event-info">
-          {% if event.date %}
-          <p class="event-date">{{ event.date | date: "%Y.%m.%d" }}</p>
+          <img src="{{ event.image | relative_url }}" alt="{{ event.title }}" title="{{ event.title }}">
           {% endif %}
 
-          {% if event.event_url %}
-          <a href="{{ event.event_url }}" target="_blank" class="event-title">{{ event.title }}</a>
-          {% else %}
-          <p class="event-title">{{ event.title }}</p>
-          {% endif %}
-
-          {% if event.time %}
-          <div class="event-time">
-            <i class="fa fa-clock-o" aria-hidden="true"></i>
-            <p>{{ event.time }}</p>
+          <div class="banner-overlay">
+            {% if event.date %}<p class="banner-date">{{ event.date | date: "%Y.%m.%d" }}</p>{% endif %}
+            <p class="banner-title">{{ event.title }}</p>
           </div>
-          {% endif %}
-
-          {% if event.location %}
-          <div class="event-location">
-            <i class="fa fa-map-marker" aria-hidden="true"></i>
-            <p>{{ event.location }}</p>
-          </div>
-          {% endif %}
-
-          {% if event.content != "" %}
-          <div class="event-desc">{{ event.content }}</div>
-          {% endif %}
         </div>
-
-        {% if event.ended == false and event.need_apply and event.event_url %}
-        <a href="{{ event.event_url }}" target="_blank" class="button-apply active">{{ site.data.i18n.helper.apply_now }}</a>
-        {% elsif event.ended %}
-        <div class="button-apply">{{ site.data.i18n.helper.ended_events }}</div>
-        {% else %}
-        <div class="button-apply">{{ site.data.i18n.helper.apply_none }}</div>
-        {% endif %}
       </div>
       {% endfor %}
-    {% else %}
-      <span class="event-empty">{{ site.data.i18n.helper.empty_events }}</span>
-    {% endif %}
+    </div>
   </div>
 
-  {% if ended_events.size > 0 %}
-  <button class="button-more events-more" data-action="click->toggle#toggle">{{ site.data.i18n.helper.order_events }}</button>
+  {% for event in sorted_active %}
+  <div class="event-modal modal fade" tabindex="-1" data-modal-target="dialog"
+       data-action="click->modal#closeOnOverlay">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-close" data-action="click->modal#close" aria-label="Close"></div>
+        <div class="modal-body">
+          <div class="content">
+            {% if event.date %}<span class="content-date">{{ event.date | date: "%Y.%m.%d" }}</span>{% endif %}
+            <h1 class="content-title">{{ event.title }}</h1>
+
+            {% if event.time %}
+            <p class="event-time"><i class="fa fa-clock-o" aria-hidden="true"></i> {{ event.time }}</p>
+            {% endif %}
+
+            {% if event.location %}
+            <p class="event-location"><i class="fa fa-map-marker" aria-hidden="true"></i> {{ event.location }}</p>
+            {% endif %}
+
+            {{ event.content }}
+
+            {% if event.need_apply and event.event_url %}
+            <a href="{{ event.event_url }}" target="_blank" class="button-apply active">{{ site.data.i18n.helper.apply_now }}</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+  {% else %}
+  <span class="event-empty">{{ site.data.i18n.helper.empty_events }}</span>
+  {% endif %}
+
+  {% if sorted_ended.size > 0 %}
+  <div class="events-list" data-toggle-target="wrapper">
+    {% for event in sorted_ended %}
+    <div class="event-card ended{% if forloop.index <= 2 %} recent{% endif %}">
+      <div class="event-photo">
+        {% if event.image %}
+        <img src="{{ event.image | relative_url }}" title="{{ event.title }}" alt="{{ event.title }}">
+        {% endif %}
+      </div>
+
+      <div class="event-info">
+        {% if event.date %}
+        <p class="event-date">{{ event.date | date: "%Y.%m.%d" }}</p>
+        {% endif %}
+
+        {% if event.event_url %}
+        <a href="{{ event.event_url }}" target="_blank" class="event-title">{{ event.title }}</a>
+        {% else %}
+        <p class="event-title">{{ event.title }}</p>
+        {% endif %}
+
+        {% if event.time %}
+        <div class="event-time">
+          <i class="fa fa-clock-o" aria-hidden="true"></i>
+          <p>{{ event.time }}</p>
+        </div>
+        {% endif %}
+
+        {% if event.location %}
+        <div class="event-location">
+          <i class="fa fa-map-marker" aria-hidden="true"></i>
+          <p>{{ event.location }}</p>
+        </div>
+        {% endif %}
+
+        {% if event.content != "" %}
+        <div class="event-desc">{{ event.content }}</div>
+        {% endif %}
+      </div>
+
+      <div class="button-apply">{{ site.data.i18n.helper.ended_events }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if sorted_ended.size > 2 %}
+  <button class="button-more events-more" data-toggle-target="button"
+          data-action="click->toggle#toggle">{{ site.data.i18n.helper.more_events }}</button>
+  {% endif %}
   {% endif %}
 </section>

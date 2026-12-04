@@ -33,6 +33,7 @@ export default class extends Controller {
 
   startAutoPlay() {
     this.stopAutoPlay()
+    if (this.slideTargets.length < 2) return
     this.timer = setInterval(() => this.next(), this.intervalValue)
   }
 
@@ -70,7 +71,7 @@ export default class extends Controller {
   slideTo(index, direction) {
     const currentSlide = this.slideTargets[this.currentIndex]
     const nextSlide = this.slideTargets[index]
-    if (!currentSlide || !nextSlide) return
+    if (!currentSlide || !nextSlide || currentSlide === nextSlide) return
 
     this.transitioning = true
 
