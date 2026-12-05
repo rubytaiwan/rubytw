@@ -190,11 +190,12 @@
         background-size: 150px 150px
 
         img
-          width: 100%
           position: absolute
-          +transform(translateX(-50%) translateY(-50%))
-          top: 50%
-          left: 50%
+          +size(100%, 100%)
+          top: 0
+          left: 0
+          object-fit: cover
+          object-position: center
 
       .event-info
         position: relative

@@ -15,6 +15,10 @@ plugins:
 
 permalink: /blogs/:slug/
 
+# 文章日期為活動當日，預告性質的文章需在活動前就公開，故不以日期作為發佈門檻。
+# 要暫緩發佈請在 front matter 加 published: false。
+future: true
+
 kramdown:
   hard_wrap: true
 

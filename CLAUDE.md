@@ -38,6 +38,8 @@ Jekyll static site with data-driven architecture:
 - Add events: create `YYYY-MM-DD-slug.md` in `_events/`, front matter requires `title`, `date`, `location`, `time`, `event_url`; mark ended events with `ended: true`
 - Add community campaigns: edit `_data/campaigns.yml`
 - Add blog posts: create `YYYY-MM-DD-slug.md` in `_posts/`, front matter requires `title` and optional `cover`
+- Post `date` is the event day, not the publish date. `_config.yml` sets `future: true`, so a post goes live as soon as it is merged and deployed — a future date does **not** schedule publication. Use `published: false` to hold a post back.
+- Event cover images live in `assets/images/events/`, named after the event slug. Reference them as `/assets/images/events/<slug>.jpg`; do not link to external URLs (KKTIX, Day 1), which break when those sites change.
 - UI translations: `_data/i18n.yml`
 
 ## EDM / listmonk
