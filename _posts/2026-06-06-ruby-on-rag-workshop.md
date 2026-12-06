@@ -39,13 +39,13 @@ Ruby on RAG Workshop
 
 團隊
 
-楊宗勝 Web Engineer | EdTech Developer | Educator
+楊宗勝 Web Engineer ｜ EdTech Developer ｜ Educator
 
-Kasa Software Engineer | Ruby Taiwan Organizer
+Kasa Software Engineer ｜ Ruby Taiwan Organizer
 
 施雅婷 Software Engineering Intern, NTUCOOL
 
-鄧慕凡 Chief Organizer of Ruby Taiwan | Rubyist for 19 years
+鄧慕凡 Chief Organizer of Ruby Taiwan ｜ Rubyist for 19 years
 
 蒼時弦也 AI Engineer, Gogolook
 
