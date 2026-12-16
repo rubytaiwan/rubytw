@@ -36,10 +36,8 @@
       background-size: 150px 150px
 
       @media screen and (min-width: $screen-sm)
-        height: 300px
-
-      @media screen and (min-width: $screen-md)
-        height: 400px
+        height: 56.25vw // 16:9
+        max-height: 500px
 
       img
         position: absolute
@@ -48,6 +46,19 @@
         left: 0
         object-fit: cover
         object-position: center
+
+      .banner-image
+        @media screen and (min-width: $screen-sm)
+          object-fit: contain
+
+      // 手機版維持單張圖，模糊背景只在寬螢幕填補左右空白
+      .banner-backdrop
+        display: none
+
+        @media screen and (min-width: $screen-sm)
+          display: block
+          filter: blur(40px) brightness(0.7)
+          +transform(scale(1.5)) // 避免模糊後邊緣透出底色
 
       .banner-overlay
         position: absolute
